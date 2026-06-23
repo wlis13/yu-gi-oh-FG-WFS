@@ -25,6 +25,7 @@ const formatCost = (card: Card) =>
 function App() {
   const [nameSearch, setNameSearch] = useState('')
   const [selectedType, setSelectedType] = useState('')
+  const [selectedCardId, setSelectedCardId] = useState<string | null>(null)
 
   const cardTypes = useMemo(
     () => [...new Set(cards.flatMap((card) => card.types))].sort(),
@@ -116,7 +117,13 @@ function App() {
           </thead>
           <tbody>
             {filteredCards.map((card) => (
-              <tr key={card.id}>
+              <tr
+                key={card.id}
+                className={selectedCardId === card.id ? 'selected-card' : undefined}
+                onClick={() =>
+                  setSelectedCardId((currentId) => (currentId === card.id ? null : card.id))
+                }
+              >
                 <td>{card.id}</td>
                 <td>{card.title}</td>
                 <td>{formatStat(card.attack)}</td>
