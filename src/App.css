@@ -56,6 +56,13 @@ h1 {
   letter-spacing: 0;
 }
 
+h2 {
+  margin: 0;
+  color: #111318;
+  font-size: 1.35rem;
+  letter-spacing: 0;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(96px, 1fr));
@@ -81,6 +88,67 @@ h1 {
   color: #111318;
   font-size: 1.45rem;
   font-weight: 800;
+}
+
+.download-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(420px, 1.25fr);
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 22px;
+  padding: 18px;
+  border: 1px solid #cfc4b6;
+  border-radius: 8px;
+  background: #fffaf3;
+}
+
+.download-kicker {
+  margin: 0 0 6px;
+  color: #2d6cdf;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.download-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.download-actions a {
+  display: grid;
+  gap: 4px;
+  min-height: 76px;
+  padding: 12px 14px;
+  border: 1px solid #111318;
+  border-radius: 8px;
+  background: #111318;
+  color: #fffaf3;
+  text-decoration: none;
+}
+
+.download-actions a:hover,
+.download-actions a:focus-visible {
+  border-color: #2d6cdf;
+  background: #003b73;
+  outline: none;
+}
+
+.download-actions span {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.download-actions strong {
+  overflow-wrap: anywhere;
+}
+
+.download-actions small {
+  color: #ffe680;
+  font-weight: 700;
 }
 
 .filters {
@@ -213,6 +281,11 @@ tbody tr.selected-card:hover {
   .stats div {
     min-width: 0;
     padding: 10px;
+  }
+
+  .download-panel,
+  .download-actions {
+    grid-template-columns: 1fr;
   }
 
   .filters {

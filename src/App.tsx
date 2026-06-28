@@ -15,6 +15,20 @@ type Card = {
 }
 
 const cards = cardsData.cards as Card[]
+const downloads = [
+  {
+    label: 'Arquivo BIN',
+    filename: 'Yu-Gi-Oh-FM-Mode-WFS.bin',
+    href: 'https://drive.google.com/file/d/15SOqWbWWBAMBKqYrI9srA8uYcwYpgLEB/view?usp=drive_link',
+    size: '493.9 MB',
+  },
+  {
+    label: 'Arquivo CUE',
+    filename: 'Yu-Gi-Oh-FM-Mode-WFS.cue',
+    href: 'https://drive.google.com/file/d/1q2JnI7FS4ctJXJoIqL4jP_J2ebpH2dGb/view?usp=drive_link',
+    size: '90 bytes',
+  },
+]
 
 const formatStat = (value: number | null) => (value === null ? '-' : value.toLocaleString('en-US'))
 const formatCost = (card: Card) =>
@@ -68,6 +82,23 @@ function App() {
             <dd>{monsterCount}</dd>
           </div>
         </dl>
+      </section>
+
+      <section className="download-panel" aria-label="Downloads do mod">
+        <div>
+          <p className="download-kicker">Yu-Gi-Oh FM Mode WFS</p>
+          <h2>Download dos arquivos do mod</h2>
+        </div>
+
+        <div className="download-actions">
+          {downloads.map((file) => (
+            <a key={file.filename} href={file.href} target="_blank" rel="noreferrer">
+              <span>{file.label}</span>
+              <strong>{file.filename}</strong>
+              <small>{file.size}</small>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="filters" aria-label="Filtros de cartas">
